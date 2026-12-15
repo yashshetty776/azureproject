@@ -1,0 +1,16 @@
+{
+	"name": "df-azureprojectyashkamal",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "82faa9c7-cb60-463d-af27-60c294def301",
+		"tenantId": "33a0aff2-c041-4acd-a0d3-7dd8f22ed26b"
+	}
+}
