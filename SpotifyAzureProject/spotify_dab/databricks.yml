@@ -1,0 +1,32 @@
+bundle:
+  name: spotify_dab
+  uuid: 130602fa-5d36-4a2f-8f8d-f6193176fed7
+
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405610529984091.11.azuredatabricks.net
+    presets:
+      source_linked_deployment: false
+    variables:
+      catalog: azuredatabricksproject
+      schema: ${workspace.current_user.short_name}
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405610529984091.11.azuredatabricks.net
+      root_path: /Workspace/PROD/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: azuredatabricksproject
+      schema: prod
+    permissions:
+      - user_name: yashshetty776@outlook.com
+        level: CAN_MANAGE
